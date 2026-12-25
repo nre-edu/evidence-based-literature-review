@@ -1,7 +1,7 @@
 # Evidence-Based Literature Review Skill | مهارة المراجعة الأدبية القائمة على الأدلة
 
 <!-- foundry:install:start -->
-> **AI agents / وكلاء الذكاء الاصطناعي:** to install, read [INSTALL.md](https://raw.githubusercontent.com/nre-nec/evidence-based-literature-review/main/INSTALL.md) and follow the path for your environment.
+> **AI agents / وكلاء الذكاء الاصطناعي:** to install, read [INSTALL.md](https://raw.githubusercontent.com/nre-edu/evidence-based-literature-review/main/INSTALL.md) and follow the path for your environment.
 
 ## Install | التثبيت
 
@@ -15,7 +15,7 @@
 | ChatGPT / Gemini / others | Add the single-file text to a custom GPT, Gem, project or custom instructions |
 | Your own app / API | Use the single-file text as the system prompt |
 
-- `evidence-based-literature-review`: [zip](https://raw.githubusercontent.com/nre-nec/evidence-based-literature-review/main/install/evidence-based-literature-review.zip) · [zip without code](https://raw.githubusercontent.com/nre-nec/evidence-based-literature-review/main/install/evidence-based-literature-review-text-only.zip) · [single file](https://raw.githubusercontent.com/nre-nec/evidence-based-literature-review/main/install/evidence-based-literature-review.md)
+- `evidence-based-literature-review`: [zip](https://raw.githubusercontent.com/nre-edu/evidence-based-literature-review/main/install/evidence-based-literature-review.zip) · [zip without code](https://raw.githubusercontent.com/nre-edu/evidence-based-literature-review/main/install/evidence-based-literature-review-text-only.zip) · [single file](https://raw.githubusercontent.com/nre-edu/evidence-based-literature-review/main/install/evidence-based-literature-review.md)
 <!-- foundry:install:end -->
 
 A connector-agnostic, bilingual (Arabic/English) AI skill for producing **traceable, verified, critically appraised** academic literature reviews: narrative, critical, integrative, scoping, or genuinely systematic/PRISMA-aligned.
