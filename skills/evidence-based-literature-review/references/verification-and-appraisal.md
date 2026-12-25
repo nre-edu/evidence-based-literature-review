@@ -13,6 +13,18 @@ When records disagree: investigate, prefer authoritative primary metadata, recor
 
 A plausible-looking DOI is not verified until it resolves or matches authoritative metadata.
 
+**Automated check:** `python scripts/verify_refs.py <file>` (a `.md` review with a `References` heading, or a `.txt` with one reference or DOI per line; `--out report.md` saves the report). It sends DOIs, and the text of references without a DOI, to Crossref and doi.org; skip it if the user asked to work offline. Read the result as follows:
+
+| Status | Action |
+|---|---|
+| Verified | Metadata matches; still check that the source supports the claim. |
+| Retracted / Concern raised | Remove it, or cite it explicitly as retracted or under concern, and tell the user. |
+| DOI does not exist / Metadata mismatch | Do not use until resolved against the publisher record. |
+| Check details | Compare volume and pages with the publisher record. |
+| Unverified (no DOI, not in Crossref, lookup failed) | Verify through another source in the hierarchy, or mark **Unverified**. A suggested candidate DOI is not verification until you confirm it. |
+
+If the script or network is unavailable, verify manually and say which entries were not checked. No retraction notice in Crossref does not prove a study was never retracted.
+
 ### Step 9 — Critical appraisal / risk of bias
 Assess the **study**, not merely the journal. Select an appropriate instrument, for example:
 - RoB 2 — randomized trials;
@@ -71,6 +83,14 @@ Never infer missing values. Use **Not reported / Not available / Unverified**.
 عند التعارض: تحقق، رجّح المصدر الرسمي، سجّل النسخة المحسومة، وسم غير المحسوم، ولا تخمن.
 
 DOI الذي يبدو صحيحًا لا يعد موثقًا حتى يطابق سجلًا موثوقًا.
+
+**الفحص الآلي:** `python scripts/verify_refs.py <file>` (ملف `.md` فيه عنوان «المراجع»، أو `.txt` بمرجع أو DOI في كل سطر، و`--out report.md` يحفظ التقرير). يرسل أرقام DOI، ونص المرجع الذي لا DOI له، إلى Crossref وdoi.org؛ فلا تشغّله إن طلب المستخدم العمل دون اتصال.
+- **مسحوبة / عليها تنبيه:** احذفها أو استشهد بها مع التصريح بحالتها، وأبلغ المستخدم.
+- **DOI غير موجود / بيانات غير مطابقة:** لا تستخدمها قبل حسمها من سجل الناشر.
+- **راجع التفاصيل:** قارن المجلد والصفحات بسجل الناشر.
+- **غير متحقق منه:** تحقق من مصدر آخر في ترتيب الأفضلية أو وسمه كذلك. DOI المقترح لا يعد تحققًا قبل تأكيده.
+
+إن تعذر السكربت أو الاتصال فتحقق يدويًا واذكر ما لم يُفحص. غياب تنبيه السحب في Crossref لا يثبت أن الدراسة لم تُسحب.
 
 ### الخطوة التاسعة — التقييم النقدي
 قيّم الدراسة نفسها. استخدم الأداة المناسبة للتصميم، مثل:

@@ -46,6 +46,7 @@ A connector-agnostic, bilingual (Arabic/English) AI skill for producing **tracea
 skills/evidence-based-literature-review/
 ├── SKILL.md                 # entry point (bilingual procedure and rules)
 ├── metadata.json            # name, description, triggers, reference index
+├── scripts/verify_refs.py   # DOI, metadata and retraction check (Crossref)
 ├── scripts/md_to_docx.py    # Markdown -> editable Word, standard-library Python
 ├── references/
 │   ├── integrity-rules.md
