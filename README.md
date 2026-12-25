@@ -1,5 +1,7 @@
 # Evidence-Based Literature Review Skill | مهارة المراجعة الأدبية القائمة على الأدلة
 
+**إعداد وتطوير:** د. محمد رفعت السوداني | Developed by Dr. Mohamed Refaat Elsodany
+
 <!-- foundry:install:start -->
 > **AI agents / وكلاء الذكاء الاصطناعي:** to install, read [INSTALL.md](https://raw.githubusercontent.com/nre-edu/evidence-based-literature-review/main/INSTALL.md) and follow the path for your environment.
 
