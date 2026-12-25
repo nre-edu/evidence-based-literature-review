@@ -59,6 +59,14 @@ class Flow(unittest.TestCase):
             for other in list(item["possible"]):
                 self.project.merge(item["id"], other)
 
+    def test_txt_is_recognised_by_content(self):
+        for text in (RIS, NBIB, "AU\tTI\tPY\nDoe, J\tA &amp; B\t2020\n"):
+            (self.dir / "x.txt").write_text(text, encoding="utf-8")
+            self.assertTrue(s.parse_file(str(self.dir / "x.txt"))[0]["title"])
+        (self.dir / "x.txt").write_text("just some notes", encoding="utf-8")
+        with self.assertRaises(s.Error):
+            s.parse_file(str(self.dir / "x.txt"))
+
     def test_first_author_forms(self):
         for name in ("Smith, John", "Smith J.", "John Smith", "Smith J., Lee K.", "Smith, J.; Lee, K."):
             self.assertEqual(s.family_name(name), "smith", name)

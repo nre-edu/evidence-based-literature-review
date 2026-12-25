@@ -7,7 +7,8 @@
     python screening.py -p DIR apply DIR/title-abstract.csv
     python screening.py -p DIR report --lang ar
 
-Reads RIS (.ris), PubMed (.nbib) and CSV/TSV exports. Everything is kept in
+Reads RIS (.ris), PubMed (.nbib) and CSV/TSV exports; a .txt is recognised by
+its content. Everything is kept in
 DIR/screening.json with a log of every change. Counts come only from imported
 records and recorded decisions; nothing is estimated.
 
@@ -21,6 +22,7 @@ import argparse
 import csv
 import difflib
 import hashlib
+import html
 import json
 import os
 import re
@@ -85,7 +87,7 @@ def family_name(authors: str) -> str:
 
 
 def record(fields: dict) -> dict:
-    out = {key: " ".join(str(fields.get(key) or "").split()) for key in
+    out = {key: " ".join(html.unescape(str(fields.get(key) or "")).split()) for key in
            ("title", "authors", "year", "doi", "abstract", "pmid", "journal")}
     out["doi"] = clean_doi(out["doi"])
     out["year"] = clean_year(out["year"])
@@ -176,8 +178,17 @@ def parse_file(path: str) -> list[dict]:
         raise Error(f"{path} is not UTF-8; export it again as UTF-8")
     if ext == ".ris":
         return parse_ris(text)
-    if ext in (".nbib", ".txt"):
+    if ext == ".nbib":
         return parse_nbib(text)
+    if ext == ".txt":  # databases use .txt for several formats: look at the content
+        first = next((line for line in text.splitlines() if line.strip()), "")
+        if first.startswith("PMID-"):
+            return parse_nbib(text)
+        if first.startswith("TY  -"):
+            return parse_ris(text)
+        if "\t" in first:
+            return parse_csv(path)
+        raise Error(f"{path}: not a PubMed, RIS or tab-delimited export")
     raise Error(f"unsupported file type {ext}; use .ris, .nbib, .csv or .tsv")
 
 
