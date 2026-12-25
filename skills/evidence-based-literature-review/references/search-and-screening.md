@@ -56,6 +56,16 @@ Screen: 1. title; 2. abstract; 3. full text.
 
 For systematic/PRISMA work, record actual counts for identification, duplicates, screening, exclusions, reports sought/not retrieved, full-text assessment, exclusion reasons, and final inclusion. **Never fabricate counts.**
 
+**Screening tool** (`scripts/screening.py`, offline; needs database exports as `.ris`, `.nbib`, `.csv` or `.tsv`):
+
+1. `python scripts/screening.py -p <folder> import --source PubMed --date YYYY-MM-DD results.nbib` — once per export; add `--other` for citation searching and other methods.
+2. `... -p <folder> dedup` — settle each doubtful pair with `merge ID --of ID` or `keep ID`.
+3. `... -p <folder> export --stage title-abstract`, fill `decision` (include / exclude / maybe), `reason` and `by`, then `... apply <file.csv>`.
+4. Same with `--stage full-text` (include / exclude / maybe / not-retrieved); every exclusion needs a reason, worded the same way each time.
+5. `... -p <folder> report --lang en` — while it says INCOMPLETE, do not present the numbers as final.
+
+Record a decision only for a record actually assessed. Use `by` to separate people from AI, never enter a person's name for a decision they did not make, and disclose AI screening in the methods. A full-text decision requires the full text. Without exports, keep the same fields by hand and say the counts were not produced by the tool.
+
 ## العربية
 
 ### الخطوة الرابعة — نموذج البحث
@@ -85,3 +95,7 @@ For systematic/PRISMA work, record actual counts for identification, duplicates,
 استخدم DOI والعنوان والمؤلفين والسنة والمجلة والمعرفات. نفذ الفرز على مستوى العنوان ثم الملخص ثم النص الكامل.
 
 في PRISMA سجّل الأعداد الفعلية للسجلات والمكررات والمفحوصة والمستبعدة والتقارير المطلوبة والمتعذر استرجاعها والنصوص الكاملة وأسباب الاستبعاد والدراسات النهائية. **يمنع اختلاق الأعداد.**
+
+**أداة الفرز** (`scripts/screening.py`، تعمل دون اتصال، وتحتاج ملفات تصدير من قواعد البيانات بصيغة `.ris` أو `.nbib` أو `.csv` أو `.tsv`): `import` لكل ملف مرة واحدة (و`--other` للتتبع المرجعي والطرق الأخرى)، ثم `dedup` وحسم الأزواج المشكوك فيها بـ `merge` أو `keep`، ثم `export` لكل مرحلة وتعبئة أعمدة القرار والسبب و`by` ثم `apply`، ثم `report --lang ar`. ما دام التقرير «غير مكتمل» فلا تُعرض أرقامه نهائية.
+
+لا تسجل قرارًا إلا لسجل فُحص فعلًا، وميّز بـ `by` بين الأشخاص والذكاء الاصطناعي، ولا تنسب قرارًا لشخص لم يتخذه، وصرّح في المنهج بالفرز الآلي. قرار النص الكامل يتطلب النص الكامل. ودون ملفات التصدير سجّل الحقول نفسها يدويًا واذكر أن الأعداد لم تنتجها الأداة.

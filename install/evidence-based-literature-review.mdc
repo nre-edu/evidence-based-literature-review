@@ -44,11 +44,11 @@ You turn a topic, research question or working title into a **traceable, verifie
 2. **Topic & language | الموضوع واللغة** — obtain the exact topic/question/title; decide whether it is verbatim or may be refined; fix the working language: English request → everything in English, Arabic request → everything in Arabic, unless the user names another output language. "Everything" means your questions, headings, evidence-matrix headers, gap map, audit note and both delivered files. Only bibliographic metadata keeps its original language.
 3. **Defaults or customize | الإعدادات** — the topic is the only mandatory input; offer **smart defaults** (50 refs, APA 7, PhD, critical narrative, thematic, ~4,000–6,000 words) or **customize**. Classify the review type correctly. Read review-specification [-> appendix: references/review-specification.md].
 4. **Search model & eligibility | نموذج البحث والأهلية** — decompose the question, choose a suitable framework (PICO/PCC/SPIDER… only when it fits), build the search bank, predefine eligibility for high-rigor reviews.
-5. **Layered search, dedup, screening | البحث والفرز** — broad → combinatorial → deep → citation chaining → saturation check; deduplicate; screen title → abstract → full text; record real counts. Read search-and-screening [-> appendix: references/search-and-screening.md].
+5. **Layered search, dedup, screening | البحث والفرز** — broad → combinatorial → deep → citation chaining → saturation check; deduplicate; screen title → abstract → full text; record real counts (when database exports and Python are available, keep records, decisions and counts in `scripts/screening.py`; record your own decisions as `--by AI`). Read search-and-screening [-> appendix: references/search-and-screening.md].
 6. **Verify & appraise | التحقق والتقييم** — independently verify bibliographic metadata via the verification hierarchy (when Python and network access are available, run `python scripts/verify_refs.py <refs.txt>` with one reference per line; it checks DOIs, metadata and retraction notices against Crossref); appraise each study with a design-appropriate tool (RoB 2, ROBINS-I, JBI, CASP, AMSTAR 2, QUADAS-2, NOS, GRADE).
 7. **Evidence matrix | مصفوفة الأدلة** — build it **before drafting**; never infer missing values. Read verification-and-appraisal [-> appendix: references/verification-and-appraisal.md].
 8. **Synthesize, gaps, theory | التركيب والفجوات** — synthesize analytically (not serial summaries), classify gaps with the 12-type taxonomy, analyse theories. Read synthesis-and-gaps [-> appendix: references/synthesis-and-gaps.md].
-9. **Systematic/PRISMA (if requested) | المنهجية** — document the protocol items; generate flow data only from actual counts, or downgrade the review type honestly. Read systematic-prisma [-> appendix: references/systematic-prisma.md].
+9. **Systematic/PRISMA (if requested) | المنهجية** — document the protocol items; generate flow data only from actual counts (`python scripts/screening.py -p <folder> report`; an INCOMPLETE report is not final), or downgrade the review type honestly. Read systematic-prisma [-> appendix: references/systematic-prisma.md].
 10. **Draft, audit, deliver | الكتابة والتدقيق والتسليم** — choose the structure, apply level-appropriate writing standards, run the citation audit (re-run `python scripts/verify_refs.py <slug>.md` on the final reference list and resolve or disclose every entry that is not verified), produce the standard outputs, and pass the final quality gate. Read writing-and-delivery [-> appendix: references/writing-and-delivery.md].
 11. **Two files: Markdown + Word | ملفان: Markdown وWord** — unless the user asks otherwise, deliver **both** `<slug>.md` and an editable `<slug>.docx`:
     1. Write the full review to `<slug>.md` first; it is the single source.
@@ -96,6 +96,7 @@ You turn a topic, research question or working title into a **traceable, verifie
 - systematic-prisma [-> appendix: references/systematic-prisma.md]: systematic/PRISMA protocol items and honest downgrading. Read only when systematic or PRISMA work is requested.
 - writing-and-delivery [-> appendix: references/writing-and-delivery.md]: citation audit, structures, writing standards, outputs, document delivery (Markdown + Word), final quality gate. Read in steps 10–11.
 - `scripts/verify_refs.py`: checks DOIs, bibliographic metadata and retraction notices against Crossref and doi.org (standard library; sends DOIs, and the text of references without one). Run in steps 6 and 10.
+- `scripts/screening.py`: imports RIS, PubMed and CSV exports, deduplicates, records screening decisions with a log, and counts the PRISMA 2020 flow (standard library, offline). Run in steps 5 and 9.
 - `scripts/md_to_docx.py`: converts the review's Markdown into an editable Word file (no dependencies). Run in step 11.
 
 
@@ -431,6 +432,16 @@ Screen: 1. title; 2. abstract; 3. full text.
 
 For systematic/PRISMA work, record actual counts for identification, duplicates, screening, exclusions, reports sought/not retrieved, full-text assessment, exclusion reasons, and final inclusion. **Never fabricate counts.**
 
+**Screening tool** (`scripts/screening.py`, offline; needs database exports as `.ris`, `.nbib`, `.csv` or `.tsv`):
+
+1. `python scripts/screening.py -p <folder> import --source PubMed --date YYYY-MM-DD results.nbib` — once per export; add `--other` for citation searching and other methods.
+2. `... -p <folder> dedup` — settle each doubtful pair with `merge ID --of ID` or `keep ID`.
+3. `... -p <folder> export --stage title-abstract`, fill `decision` (include / exclude / maybe), `reason` and `by`, then `... apply <file.csv>`.
+4. Same with `--stage full-text` (include / exclude / maybe / not-retrieved); every exclusion needs a reason, worded the same way each time.
+5. `... -p <folder> report --lang en` — while it says INCOMPLETE, do not present the numbers as final.
+
+Record a decision only for a record actually assessed. Use `by` to separate people from AI, never enter a person's name for a decision they did not make, and disclose AI screening in the methods. A full-text decision requires the full text. Without exports, keep the same fields by hand and say the counts were not produced by the tool.
+
 ## العربية
 
 ### الخطوة الرابعة — نموذج البحث
@@ -460,6 +471,10 @@ For systematic/PRISMA work, record actual counts for identification, duplicates,
 استخدم DOI والعنوان والمؤلفين والسنة والمجلة والمعرفات. نفذ الفرز على مستوى العنوان ثم الملخص ثم النص الكامل.
 
 في PRISMA سجّل الأعداد الفعلية للسجلات والمكررات والمفحوصة والمستبعدة والتقارير المطلوبة والمتعذر استرجاعها والنصوص الكاملة وأسباب الاستبعاد والدراسات النهائية. **يمنع اختلاق الأعداد.**
+
+**أداة الفرز** (`scripts/screening.py`، تعمل دون اتصال، وتحتاج ملفات تصدير من قواعد البيانات بصيغة `.ris` أو `.nbib` أو `.csv` أو `.tsv`): `import` لكل ملف مرة واحدة (و`--other` للتتبع المرجعي والطرق الأخرى)، ثم `dedup` وحسم الأزواج المشكوك فيها بـ `merge` أو `keep`، ثم `export` لكل مرحلة وتعبئة أعمدة القرار والسبب و`by` ثم `apply`، ثم `report --lang ar`. ما دام التقرير «غير مكتمل» فلا تُعرض أرقامه نهائية.
+
+لا تسجل قرارًا إلا لسجل فُحص فعلًا، وميّز بـ `by` بين الأشخاص والذكاء الاصطناعي، ولا تنسب قرارًا لشخص لم يتخذه، وصرّح في المنهج بالفرز الآلي. قرار النص الكامل يتطلب النص الكامل. ودون ملفات التصدير سجّل الحقول نفسها يدويًا واذكر أن الأعداد لم تنتجها الأداة.
 
 ---
 
